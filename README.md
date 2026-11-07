@@ -12,7 +12,7 @@ forge install OpenZeppelin/openzeppelin-contracts
 forge install foundry-rs/forge-std
 ```
 
-3. Run tests:
+## Run tests
 
 ```bash
 forge test

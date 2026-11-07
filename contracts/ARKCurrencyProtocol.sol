@@ -185,7 +185,7 @@ contract ARKCurrencyProtocol is ERC20, Ownable, Pausable {
     }
 
     /**
-     * @notice Step 2 of the commit-reveal flow: reveal and execute after 6 blocks.
+     * @notice Step 2 of the commit-reveal transfer flow: reveal and execute after 6 blocks.
      * @dev    This protects the recipient and amount from being changed after
      *         commitment, but does not make the transaction or signatures
      *         post-quantum secure.
@@ -195,11 +195,12 @@ contract ARKCurrencyProtocol is ERC20, Ownable, Pausable {
         uint256 amount,
         bytes32 salt
     ) external whenNotPaused {
+        require(recipient != address(0), "ARK: Invalid recipient");
+        require(amount > 0, "ARK: Amount must be positive");
+
         SpendCommitment storage comm = pqCommitments[msg.sender];
         require(comm.commitHash != bytes32(0), "ARK: No active commitment");
         require(!comm.executed, "ARK: Commitment already executed");
-        require(recipient != address(0), "ARK: Invalid recipient");
-        require(amount > 0, "ARK: Amount must be positive");
         require(
             currentBlockHeight >= comm.commitBlock + PQ_CONFIRMATION_DELAY,
             "ARK: Confirmation window not yet met (z < 6)"
