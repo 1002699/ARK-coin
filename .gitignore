@@ -1,0 +1,9 @@
+cache/
+out/
+
+# Foundry
+broadcast/
+
+# editor
+.vscode/
+.DS_Store
