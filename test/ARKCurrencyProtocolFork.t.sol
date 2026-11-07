@@ -62,6 +62,6 @@ contract ARKCurrencyProtocolFork is Test {
             ark.settleBlockEFSA(MINER, 45_000_000, 500 * 10**18);
         }
         assertGt(ark.feeAccumulatorPool(), 0);
-        assertGt(ark.currentBaseFee(), 1_000_000_000);
+        assertGt(ark.currentBaseFee(), ark.MIN_BASE_FEE());
     }
 }
